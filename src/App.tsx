@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./components/Icon";
 import { Navbar } from "./components/Navbar";
 import { Reveal } from "./components/Reveal";
@@ -116,40 +117,59 @@ const galleryImages = [
 ];
 
 function Hero() {
+  const reduceMotion = useReducedMotion();
+  const enter = (delay: number) =>
+    reduceMotion
+      ? undefined
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.68, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
+
   return (
     <>
       <section className="hero container" id="home">
         <div className="hero-copy">
-          <h1>Mohit Jha</h1>
-          <p className="hero-role">Java Backend Developer</p>
-          <p className="hero-description">
-            I build Java backend and application services across web and mobile,
-            with over five years of experience.
-          </p>
-          <p className="hero-approach">
+          <motion.p className="hero-role" {...enter(0.05)}>
+            Mohit Jha · Java Backend Developer
+          </motion.p>
+          <motion.h1 {...enter(0.12)}>Building reliable systems behind the screen.</motion.h1>
+          <motion.p className="hero-description" {...enter(0.2)}>
+            I’m Mohit Jha — a Java backend developer with over five years of experience
+            creating dependable services, APIs, and applications.
+          </motion.p>
+          <motion.p className="hero-approach" {...enter(0.28)}>
             Thoughtful architecture. Clear interfaces. Focused implementation.
-          </p>
-          <div className="hero-actions">
+          </motion.p>
+          <motion.div className="hero-actions" {...enter(0.36)}>
             <a className="button button--primary" href="#skills">
-              Explore technical skills <Icon name="arrow" />
+              Explore my work <Icon name="arrow" />
             </a>
             <a className="text-link" href="#about">
-              About my approach <Icon name="arrow" />
+              About me <Icon name="arrow" />
             </a>
-          </div>
+          </motion.div>
         </div>
 
-        <figure className="hero-profile">
-          <div className="hero-profile__image">
+        <motion.figure className="hero-profile" {...enter(0.24)}>
+          <motion.div
+            className="hero-profile__image"
+            whileInView={reduceMotion ? undefined : { scale: [0.96, 1] }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
             <img
               src={`${basePath}Mohit_Jha.jpeg`}
               alt="Mohit Jha, Java backend developer"
             />
-          </div>
-          <figcaption className="hero-profile__caption">
-            <strong>Java · Spring Boot · Distributed systems</strong>
-          </figcaption>
-        </figure>
+          </motion.div>
+          <motion.figcaption
+            className="hero-profile__caption"
+            {...enter(0.34)}
+          >
+            <strong>Pune, India · Java · Spring Boot</strong>
+          </motion.figcaption>
+        </motion.figure>
       </section>
 
       <nav className="hero-index container" aria-label="Portfolio highlights">
@@ -175,31 +195,41 @@ function Hero() {
 
 function About() {
   return (
-    <section className="section container" id="about">
+    <section className="section section--about container" id="about">
       <SectionHeading
         title="A thoughtful approach to backend work."
-        description="A little context on how I like to solve problems."
+        description="The principles behind how I build, lead, and improve software."
       />
       <div className="about-grid">
         <Reveal className="about-intro">
-          <p>
-            I enjoy turning complex problems into dependable, well-structured
-            systems. My work spans API development, application leadership,
-            production fixes, and software delivery.
+          <p className="about-lead">
+            I turn complex requirements into dependable, well-structured systems.
           </p>
           <p>
-            Over five years, I have worked with Java, Spring Boot, Spring
-            Framework, JPA, and microservices. I value the details behind
-            reliable software as much as the code itself.
+            My work spans Java application development, REST APIs, microservices,
+            production incident resolution, and application leadership across web
+            and mobile products.
+          </p>
+          <p>
+            Over five years, I have worked with Java, Spring Boot, Spring Framework,
+            JPA, Kafka, PostgreSQL, and MongoDB. I care about the details that make
+            software understandable, resilient, and ready to evolve.
           </p>
         </Reveal>
-        <Reveal className="about-note">
+        <motion.aside
+          className="about-note"
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="about-note__index">01</span>
           <h3>Working principle</h3>
           <p>
             Keep the architecture intentional, the interfaces clear, and the
             implementation focused on solving the right problem.
           </p>
-        </Reveal>
+        </motion.aside>
       </div>
     </section>
   );
@@ -390,10 +420,12 @@ function Contact() {
         />
         <div className="contact-details">
           <a className="contact-detail" href="mailto:jha.mohit349@gmail.com">
+            <Icon className="contact-detail__icon" name="mail" />
             <span className="contact-detail__label">Email</span>
             <strong>jha.mohit349@gmail.com</strong>
           </a>
           <a className="contact-detail" href="tel:+917504435059">
+            <Icon className="contact-detail__icon" name="phone" />
             <span className="contact-detail__label">Phone</span>
             <strong>+91 7504435059</strong>
           </a>
@@ -401,6 +433,7 @@ function Contact() {
             className="contact-detail"
             href="https://www.linkedin.com/in/jha-mohit"
           >
+            <Icon className="contact-detail__icon" name="linkedin" />
             <span className="contact-detail__label">LinkedIn</span>
             <strong>linkedin.com/in/jha-mohit</strong>
           </a>

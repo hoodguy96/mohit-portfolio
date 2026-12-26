@@ -221,7 +221,7 @@ img {
 }
 
 .hero-copy {
-  max-width: 640px;
+  max-width: 720px;
 }
 
 .hero h1,
@@ -230,13 +230,20 @@ img {
   margin: 0;
   font-size: clamp(3.35rem, 7vw, 5.7rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.055em;
   line-height: 0.98;
 }
 
+.hero h1 {
+  max-width: 760px;
+  margin-top: 14px;
+  text-wrap: balance;
+}
+
 .hero-role {
-  margin: 18px 0 0;
-  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(0.72rem, 1.1vw, 0.86rem);
   font-weight: 600;
   letter-spacing: -0.025em;
 }
@@ -442,15 +449,35 @@ img {
   margin-bottom: 0;
 }
 
+.about-intro .about-lead {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+
 .about-note {
-  padding: 21px;
+  position: relative;
+  min-height: 220px;
+  padding: 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
 }
 
+.about-note__index {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
 .about-note h3 {
-  margin: 0;
+  margin: 18px 0 0;
   color: var(--subtle);
   font-size: 0.78rem;
   font-weight: 600;
@@ -802,6 +829,7 @@ img {
 }
 
 .contact-detail {
+  position: relative;
   display: grid;
   min-width: 0;
   gap: 8px;
@@ -817,6 +845,13 @@ img {
 .contact-detail:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
+}
+
+.contact-detail__icon {
+  width: 19px;
+  height: 19px;
+  margin-bottom: 3px;
+  color: var(--accent);
 }
 
 .contact-detail__label {
