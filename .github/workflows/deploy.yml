@@ -40,8 +40,9 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           cp dist/index.html dist/404.html
-          mkdir -p dist/personal
+          mkdir -p dist/personal dist/hello
           cp dist/index.html dist/personal/index.html
+          cp dist/index.html dist/hello/index.html
           find dist -type f -name '*.docx' -delete
 
       - name: Upload Pages artifact

@@ -118,58 +118,68 @@ const galleryImages = [
 
 function Hero() {
   const reduceMotion = useReducedMotion();
-  const enter = (delay: number) =>
-    reduceMotion
-      ? undefined
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.68, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
-
   return (
     <>
-      <section className="hero container" id="home">
-        <div className="hero-copy">
-          <motion.p className="hero-role" {...enter(0.05)}>
-            Mohit Jha · Java Backend Developer
+      <section className="hero hero--intro" id="home">
+        <motion.div
+          className="hero-intro__orb hero-intro__orb--one"
+          animate={reduceMotion ? undefined : { y: [0, -16, 0], x: [0, 10, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="hero-intro__orb hero-intro__orb--two"
+          animate={reduceMotion ? undefined : { y: [0, 14, 0], x: [0, -8, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <div className="hero-intro hero-intro--spotlight container">
+          <motion.div
+            className="hero-intro__portrait"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.82, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-intro__portrait-ring">
+              <img src={`${basePath}Mohit_Jha.jpeg`} alt="Mohit Jha" />
+            </div>
+          </motion.div>
+
+          <motion.p
+            className="hero-intro__eyebrow"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Hello, I'm
           </motion.p>
-          <motion.h1 {...enter(0.12)}>Building reliable systems behind the screen.</motion.h1>
-          <motion.p className="hero-description" {...enter(0.2)}>
-            I’m Mohit Jha — a Java backend developer with over five years of experience
-            creating dependable services, APIs, and applications.
+          <motion.h1
+            className="hero-intro__name"
+            initial={reduceMotion ? false : { opacity: 0, y: 34, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Mohit Jha
+          </motion.h1>
+          <motion.p
+            className="hero-intro__description"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
+          >
+            A Java backend developer crafting reliable applications, APIs, and distributed systems with precision and purpose.
           </motion.p>
-          <motion.p className="hero-approach" {...enter(0.28)}>
-            Thoughtful architecture. Clear interfaces. Focused implementation.
-          </motion.p>
-          <motion.div className="hero-actions" {...enter(0.36)}>
-            <a className="button button--primary" href="#skills">
-              Explore my work <Icon name="arrow" />
-            </a>
-            <a className="text-link" href="#about">
-              About me <Icon name="arrow" />
+          <motion.div
+            className="hero-intro__actions"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.82 }}
+          >
+            <a className="button button--primary" href="#contact">Get in touch</a>
+            <a className="button hero-intro__secondary" href="#experience">
+              View my work <Icon name="arrow" />
             </a>
           </motion.div>
         </div>
-
-        <motion.figure className="hero-profile" {...enter(0.24)}>
-          <motion.div
-            className="hero-profile__image"
-            whileInView={reduceMotion ? undefined : { scale: [0.96, 1] }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img
-              src={`${basePath}Mohit_Jha.jpeg`}
-              alt="Mohit Jha, Java backend developer"
-            />
-          </motion.div>
-          <motion.figcaption
-            className="hero-profile__caption"
-            {...enter(0.34)}
-          >
-            <strong>Pune, India · Java · Spring Boot</strong>
-          </motion.figcaption>
-        </motion.figure>
       </section>
 
       <nav className="hero-index container" aria-label="Portfolio highlights">
@@ -482,7 +492,8 @@ function PortfolioHome() {
 export default function App() {
   const personalPath = `${basePath}personal`.replace(/\/+$/, "");
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const personalSpace = currentPath === personalPath;
+  const routeSegment = currentPath.split("/").filter(Boolean).at(-1);
+  const personalSpace = currentPath === personalPath || routeSegment === "personal";
 
   return (
     <>
